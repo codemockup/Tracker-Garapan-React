@@ -1,0 +1,22 @@
+node_modules
+.pnpm-store
+
+# Build artifacts
+dist
+build
+
+# Logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Git + IDE stuff
+.git
+.gitignore
+.vscode
+.idea
+
+# OS stuff
+.DS_Store
+Thumbs.db

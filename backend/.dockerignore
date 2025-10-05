@@ -1,0 +1,13 @@
+node_modules
+.pnpm-store
+dist
+build
+logs
+npm-debug.log*
+pnpm-debug.log*
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db
