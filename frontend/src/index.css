@@ -47,6 +47,8 @@
   --color-neutral-content-primary: var(--neutral-content-primary);
   --color-neutral-surface-secondary: var(--neutral-surface-secondary);
   --color-neutral-surface-main: var(--neutral-surface-main);
+
+  --color-error-500: var(--error-500);
 }
 
 :root {

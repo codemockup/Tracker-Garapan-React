@@ -16,7 +16,13 @@ const formSchema = z.object({
     .optional()
 })
 
-export function TaskForm() {
+export function TaskForm({
+  onCancel,
+  onSubmit
+}: {
+  onCancel: () => void,
+  onSubmit: () => void
+}) {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -25,13 +31,14 @@ export function TaskForm() {
     }
   })
 
-  function onSubmit(data: z.infer<typeof formSchema>) {
+  function handleSubmit(data: z.infer<typeof formSchema>) {
     console.log({data})
+    onSubmit()
   }
 
   return (
     <div className="w-full flex flex-col gap-2">
-      <form id="form-task" className="flex flex-col gap-2" onSubmit={form.handleSubmit(onSubmit)}>
+      <form id="form-task" className="flex flex-col gap-3" onSubmit={form.handleSubmit(handleSubmit)}>
         <FieldGroup className="bg-neutral-content-primary py-6 px-3 gap-6 rounded-[12px]">
           <Controller
             name="title"
@@ -74,8 +81,17 @@ export function TaskForm() {
         </FieldGroup>
         
         <div className="w-full flex justify-end gap-2">
-          <Button size="sm" className="font-normal">Cancel</Button>
-          <Button size="sm" className="font-normal">Save</Button>
+          <Button 
+            type="button" 
+            size="sm" 
+            className="text-xs font-normal cursor-pointer" 
+            onClick={() => onCancel()}
+          >Cancel</Button>
+          <Button 
+            type="submit" 
+            size="sm" 
+            className="text-xs font-normal cursor-pointer"
+          >Save</Button>
         </div>
       </form>
     </div>
